@@ -1,0 +1,41 @@
+name: Deploy to Databricks
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:  # allows manual trigger from GitHub UI
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install Databricks CLI
+        run: pip install databricks-cli
+
+      - name: Configure Databricks CLI
+        run: |
+          databricks configure --token <<EOF
+          ${{ secrets.DATABRICKS_HOST }}
+          ${{ secrets.DATABRICKS_TOKEN }}
+          EOF
+
+      - name: Deploy notebooks to Databricks
+        run: |
+          databricks workspace import_dir notebooks /Workspace/Users/up202408799@up.pt/biosignal-lakehouse/notebooks \
+            --overwrite \
+            --exclude-hidden-files
+
+      - name: Verify deployment
+        run: |
+          databricks workspace ls /Workspace/Users/up202408799@up.pt/biosignal-lakehouse/notebooks
+          echo "✅ Notebooks deployed successfully"
