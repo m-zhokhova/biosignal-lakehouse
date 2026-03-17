@@ -1,0 +1,13 @@
+# Data files
+*.tsv
+*.gz
+*.csv
+*.parquet
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Databricks
+.databricks/
