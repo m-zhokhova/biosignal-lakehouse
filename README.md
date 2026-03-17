@@ -54,6 +54,18 @@ Raw TCGA Files (ADLS / DBFS)
 
 ---
 
+## Pipeline Run
+
+<img width="996" height="267" alt="Screenshot 2026-03-17 114639" src="https://github.com/user-attachments/assets/b6e35b8e-a1bd-409e-a895-95b0a29cb6cd" />
+
+---
+
+## MLflow Experiment
+
+<img width="1401" height="560" alt="Screenshot 2026-03-17 114806" src="https://github.com/user-attachments/assets/3ddc31d7-45e8-473a-9802-41082613ccb1" />
+
+---
+
 ## Tech Stack
 
 | Layer | Technology |
